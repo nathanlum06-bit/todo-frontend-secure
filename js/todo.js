@@ -1,5 +1,6 @@
 // FIRST: Initialize the page
 whenDocumentIsReady(doAllTheThings);
+console.log("Example Change");
 
 // SECOND: Check whether the document (DOM) has finished loading.
 function whenDocumentIsReady(callback) {
