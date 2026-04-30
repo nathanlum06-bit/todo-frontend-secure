@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title></title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    text-align: center;
+}
+
+#errorMessage{
+    color: red;
+    font-weight: bold;
+}
+</style>
+
+<script src="js/todo.js"></script>
+</head>
+<body>
+
+<h2>List Add</h2>
+
+<p id="errorMessage"></p>
+
+<div class="block-center" id="auth-div"></div>
+
+<br><br>
+
+Name:
+<input id="nameInput" type="text">
+
+<br><br>
+
+<button id="saveButton">Save</button>
+<button onclick="window.location.href='list-list.html'">Cancel</button>
+
+<script>
+
+document.getElementById("saveButton").onclick = function(){
+
+    let name = document.getElementById("nameInput").value;
+
+    if(name.trim() === ""){
+        document.getElementById("errorMessage").innerText = "Name cannot be empty";
+        return;
+    }
+
+    let xmlhttp = new XMLHttpRequest();
+
+    xmlhttp.onreadystatechange = function(){
+
+        if(this.readyState == 4){
+
+            let response = JSON.parse(this.responseText);
+
+            if(this.status == 200 || this.status == 201){
+
+                window.location.href = "list-list.html";
+
+            }else{
+
+                document.getElementById("errorMessage").innerText = response.message;
+
+            }
+        }
+    };
+
+    xmlhttp.open("POST", "/todoapi/lists", true);
+    
+    xmlhttp.setRequestHeader("Content-type", "application/json");
+    
+    const authHeader = getAuthHeaderWithBearerToken();
+         
+    if (authHeader !== "") {
+        xmlhttp.setRequestHeader("Authorization", authHeader);
+    }
+
+    let data = {
+        name: name
+    };
+
+    xmlhttp.send(JSON.stringify(data));
+};
+
+</script>
+
+</body>
+</html>

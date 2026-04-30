@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<link rel="stylesheet" href="style.css">
+<script src="js/todo.js"></script>
+<script src="js/todo-update.js" defer></script> <!--Defer load html and JS at the same time specify/load-->
+</head>
+
+<body>
+
+<h2>List Update</h2>
+
+
+  <div class="block-center">
+
+    <div id="auth-div"></div>
+
+    <p id="debug"></p>
+
+    <div>
+      <p><span class="error-head">* required field.</span></p>
+      <p><span id="page-message">Enter fields and click Save</span></p>
+
+      <label for="listName">List Name: </label>
+      <input type="text" id="listName" />
+      <span id="listNameErr" class="error">*</span>
+
+      <br /><br />
+
+      <button id="updateButton" onclick="updateList()">Update</button>
+      <button id="deleteButton" onclick="deleteList()">Delete</button>
+      <button id="goToListsButton" onclick="goToLists()">Go to Lists</button>
+    </div>
+    
+  </div>
+
+  <br /><br />
+
+  <div id="div-todo-list-item-table"></div>
+
+</body>
+
+</html>
